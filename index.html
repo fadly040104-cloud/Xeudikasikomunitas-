@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>Channels — Official Directory</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101010; --muted:#a4a4a4; --line:#343434; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:#f5f5f5;
+      background:radial-gradient(ellipse at 50% 20%, #191919 0%, #101010 58%, #0c0c0c 100%);
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    header {
+      height:80px; padding:0 3.8%; display:flex; align-items:center; gap:18px;
+      border-bottom:1px solid #292929;
+    }
+    .brand { font-size:24px; font-weight:800; letter-spacing:.3px; }
+    .directory {
+      border:1px solid #444; border-radius:20px; padding:5px 12px;
+      color:#aaa; font-size:10px; letter-spacing:1px; background:#1b1b1b;
+    }
+    .header-icons { margin-left:auto; display:flex; align-items:center; gap:25px; color:#aaa; }
+    .header-icons span { font-size:24px; line-height:1; }
+    main { padding:38px 3.8% 0; }
+    .eyebrow { color:#aaa; font-size:15px; letter-spacing:1.5px; margin:0 0 24px; }
+    .channels {
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;
+    }
+    .channel {
+      min-height: min(1480px, calc(100vh - 230px)); border:1px solid #393939;
+      border-radius:17px; text-decoration:none; color:white; display:flex;
+      flex-direction:column; align-items:center; justify-content:center;
+      padding:30px 12px; position:relative; overflow:hidden;
+      background:linear-gradient(145deg,#202020,#181818 65%,#1d1d1d);
+      transition:transform .22s ease,border-color .22s ease,filter .22s ease;
+      box-shadow:inset 0 1px 0 #ffffff08;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .channel:hover,.channel:focus-visible { transform:translateY(-5px); border-color:#777; filter:brightness(1.12); outline:none; }
+    .youtube { background:#030303; }
+    .donate { background:#ff9d00; border-color:#ffad24; color:#fff; }
+    .logo { width:min(78%,150px); height:150px; display:flex; align-items:center; justify-content:center; margin-bottom:38px; }
+    .logo svg { width:100%; height:100%; overflow:visible; }
+    .wordmark { font-size:11px; letter-spacing:5px; margin-top:-30px; margin-bottom:54px; color:#ddd; }
+    .channel h2 { font-size:23px; margin:0 0 8px; font-weight:800; text-align:center; }
+    .handle { color:#aaa; font-size:14px; margin-bottom:19px; text-align:center; }
+    .donate .handle { color:#fff; }
+    .pill {
+      border:1px solid #666; border-radius:24px; padding:9px 17px;
+      font-size:12px; font-weight:700; min-width:104px; text-align:center;
+    }
+    .donate .pill { background:#fff; color:#222; border-color:#fff; }
+    footer {
+      margin:38px 3.8% 0; min-height:58px; border-top:1px solid #292929;
+      display:flex; align-items:center; justify-content:space-between; gap:15px;
+      color:#929292; font-size:11px; letter-spacing:.3px;
+    }
+    .socials { display:flex; gap:18px; font-size:18px; color:#aaa; }
+    @media (max-width:700px) {
+      header { height:68px; padding:0 20px; }
+      .brand { font-size:21px; }
+      .header-icons { gap:16px; }
+      main { padding:28px 16px 0; }
+      .eyebrow { font-size:12px; margin-bottom:18px; }
+      .channels { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      .channel { min-height:490px; border-radius:14px; padding:22px 8px; }
+      .logo { width:76%; height:112px; margin-bottom:28px; }
+      .wordmark { font-size:8px; letter-spacing:3px; margin-top:-22px; margin-bottom:38px; }
+      .channel h2 { font-size:17px; }
+      .handle { font-size:11px; }
+      .pill { font-size:10px; padding:8px 12px; min-width:90px; }
+      footer { margin:28px 16px 0; padding:15px 0; font-size:9px; }
+    }
+    @media (max-width:360px) {
+      .channel { min-height:420px; }
+      .channel h2 { font-size:15px; }
+      .logo { height:90px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .channel { transition:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">CHANNELS</div>
+    <div class="directory">OFFICIAL DIRECTORY</div>
+    <div class="header-icons" aria-hidden="true"><span>⌕</span><span>◎</span><span>☰</span></div>
+  </header>
+
+  <main>
+    <p class="eyebrow">OUR SOCIAL PLATFORMS</p>
+    <section class="channels" aria-label="Daftar kanal resmi">
+      <a class="channel youtube" href="https://youtube.com/@xeudikasi?si=XYz-9pA0Gnkgo9fT" target="_blank" rel="noopener noreferrer" aria-label="Buka YouTube Xeudikasi">
+        <div class="logo">
+          <svg viewBox="0 0 180 150" role="img" aria-label="Logo Xeudikasi">
+            <path d="M18 20 L73 47 L91 72 L73 91 Z" fill="#fff"/>
+            <path d="M162 20 L107 47 L89 72 L107 91 Z" fill="#fff"/>
+            <path d="M18 130 L73 103 L91 78 L73 59 Z" fill="#fff"/>
+            <path d="M162 130 L107 103 L89 78 L107 59 Z" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="wordmark">XEUDIKASI</div>
+        <h2>YOUTUBE</h2>
+        <div class="handle">🔴 @xeudikasi</div>
+        <span class="pill">SUBSCRIBE</span>
+      </a>
+
+      <a class="channel" href="https://www.facebook.com/share/1ACUNGpiiw/" target="_blank" rel="noopener noreferrer" aria-label="Buka Facebook Generation Z">
+        <div class="logo">
+          <svg viewBox="0 0 180 150" role="img" aria-label="Logo Generation Z">
+            <circle cx="90" cy="75" r="69" fill="none" stroke="#fff" stroke-width="3"/>
+            <path d="M31 82 L55 63 L70 64 L57 81 L73 81 L56 101 L37 101 L51 84 Z" fill="#fff"/>
+            <path d="M75 94 L118 42 L102 79 L139 62 L97 111 L111 80 Z" fill="#fff"/>
+            <path d="M45 29 L49 34 M47 27 L47 36 M132 112 L136 117 M134 110 L134 119" stroke="#fff" stroke-width="1.5"/>
+            <text x="90" y="132" fill="#fff" font-size="8" text-anchor="middle" letter-spacing="2">GENERATION Z</text>
+          </svg>
+        </div>
+        <h2>FACEBOOK</h2>
+        <div class="handle">◎ FOLLOW<br>@generation_z</div>
+        <span class="pill">FOLLOW</span>
+      </a>
+
+      <a class="channel" href="https://www.instagram.com/sobatanim?jplx=MmJpZHdpMmowaGU2" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram SobatAnim">
+        <div class="logo">
+          <svg viewBox="0 0 180 150" role="img" aria-label="Logo SobatAnim">
+            <path d="M22 76 H55 L70 57 H94 L109 43 H139 L123 62 H151 L129 82 H106 L91 101 H61 L48 117 H20 L42 92 H17 Z" fill="#fff"/>
+            <path d="M91 20 L101 38 L120 34 L108 49 L119 64 L99 58 L86 73 L87 52 L69 44 L89 39 Z" fill="#fff"/>
+            <path d="M115 88 Q130 78 141 90 Q149 105 134 116 L117 110 Z" fill="#171717"/>
+            <text x="90" y="139" fill="#fff" font-size="14" font-style="italic" font-weight="bold" text-anchor="middle">SobatAnim</text>
+          </svg>
+        </div>
+        <h2>INSTAGRAM</h2>
+        <div class="handle">@sobatanim</div>
+        <span class="pill">VIEW GALLERY</span>
+      </a>
+
+      <a class="channel donate" href="https://saweria.co/Edukasikomunitas" target="_blank" rel="noopener noreferrer" aria-label="Dukung kreator melalui Saweria">
+        <div class="logo">
+          <svg viewBox="0 0 180 150" role="img" aria-label="Ikon dukungan">
+            <g fill="#fff">
+              <path d="M43 35 Q24 12 24 39 Q24 57 48 63 L61 51 Q46 46 43 35Z"/>
+              <path d="M137 35 Q156 12 156 39 Q156 57 132 63 L119 51 Q134 46 137 35Z"/>
+              <path d="M44 59 Q90 28 136 59 L126 106 Q90 135 54 106Z"/>
+              <circle cx="71" cy="78" r="6" fill="#ff9d00"/><circle cx="109" cy="78" r="6" fill="#ff9d00"/>
+              <path d="M82 94 Q90 103 98 94" fill="none" stroke="#ff9d00" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="90" cy="64" r="3" fill="#ff9d00"/>
+              <circle cx="37" cy="112" r="12"/><circle cx="143" cy="112" r="12"/>
+            </g>
+            <path d="M58 116 L45 133 M122 116 L135 133" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>DONET ✦</h2>
+        <div class="handle">SUPPORT CREATORS</div>
+        <span class="pill">SUPPORT</span>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2025 ALL RIGHTS RESERVED • CONNECT WITH US</span>
+    <span class="socials" aria-hidden="true">◉ ♥ ◎</span>
+  </footer>
+</body>
+</html>
