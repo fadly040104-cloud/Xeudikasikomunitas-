@@ -24,6 +24,13 @@
     }
     .header-icons { margin-left:auto; display:flex; align-items:center; gap:25px; color:#aaa; }
     .header-icons span { font-size:24px; line-height:1; }
+    .language-switch { display:flex; align-items:center; gap:5px; margin-left:auto; }
+    .language-switch button {
+      border:1px solid #444; background:#191919; color:#aaa; border-radius:16px;
+      padding:6px 9px; font-size:10px; font-weight:700; cursor:pointer;
+    }
+    .language-switch button.active { background:#f2f2f2; color:#111; border-color:#f2f2f2; }
+    .language-switch button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
     main { padding:38px 3.8% 0; }
     .eyebrow { color:#aaa; font-size:15px; letter-spacing:1.5px; margin:0 0 24px; }
     .channels {
@@ -62,7 +69,9 @@
     @media (max-width:700px) {
       header { height:68px; padding:0 20px; }
       .brand { font-size:21px; }
-      .header-icons { gap:16px; }
+      .header-icons { display:none; }
+      .language-switch { margin-left:auto; gap:4px; }
+      .language-switch button { padding:6px 7px; }
       main { padding:28px 16px 0; }
       .eyebrow { font-size:12px; margin-bottom:18px; }
       .channels { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
@@ -90,7 +99,7 @@
   </header>
 
   <main>
-    <p class="eyebrow">OUR SOCIAL PLATFORMS</p>
+    <p class="eyebrow" data-i18n="platforms">OUR SOCIAL PLATFORMS</p>
     <section class="channels" aria-label="Daftar kanal resmi">
       <a class="channel youtube" href="https://youtube.com/@xeudikasi?si=XYz-9pA0Gnkgo9fT" target="_blank" rel="noopener noreferrer" aria-label="Buka YouTube Xeudikasi">
         <div class="logo">
@@ -102,9 +111,9 @@
           </svg>
         </div>
         <div class="wordmark">XEUDIKASI</div>
-        <h2>YOUTUBE</h2>
+        <h2 data-i18n="youtube">YOUTUBE</h2>
         <div class="handle">🔴 @xeudikasi</div>
-        <span class="pill">SUBSCRIBE</span>
+        <span class="pill" data-i18n="subscribe">SUBSCRIBE</span>
       </a>
 
       <a class="channel" href="https://www.facebook.com/share/1ACUNGpiiw/" target="_blank" rel="noopener noreferrer" aria-label="Buka Facebook Generation Z">
@@ -117,9 +126,9 @@
             <text x="90" y="132" fill="#fff" font-size="8" text-anchor="middle" letter-spacing="2">GENERATION Z</text>
           </svg>
         </div>
-        <h2>FACEBOOK</h2>
-        <div class="handle">◎ FOLLOW<br>@generation_z</div>
-        <span class="pill">FOLLOW</span>
+        <h2 data-i18n="facebook">FACEBOOK</h2>
+        <div class="handle"><span data-i18n="follow">◎ FOLLOW</span><br>@generation_z</div>
+        <span class="pill" data-i18n="followButton">FOLLOW</span>
       </a>
 
       <a class="channel" href="https://www.instagram.com/sobatanim?jplx=MmJpZHdpMmowaGU2" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram SobatAnim">
@@ -131,9 +140,9 @@
             <text x="90" y="139" fill="#fff" font-size="14" font-style="italic" font-weight="bold" text-anchor="middle">SobatAnim</text>
           </svg>
         </div>
-        <h2>INSTAGRAM</h2>
+        <h2 data-i18n="instagram">INSTAGRAM</h2>
         <div class="handle">@sobatanim</div>
-        <span class="pill">VIEW GALLERY</span>
+        <span class="pill" data-i18n="gallery">VIEW GALLERY</span>
       </a>
 
       <a class="channel donate" href="https://saweria.co/Edukasikomunitas" target="_blank" rel="noopener noreferrer" aria-label="Dukung kreator melalui Saweria">
@@ -151,16 +160,72 @@
             <path d="M58 116 L45 133 M122 116 L135 133" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
           </svg>
         </div>
-        <h2>DONET ✦</h2>
-        <div class="handle">SUPPORT CREATORS</div>
-        <span class="pill">SUPPORT</span>
+        <h2 data-i18n="donate">DONATE ✦</h2>
+        <div class="handle" data-i18n="supportCreators">SUPPORT CREATORS</div>
+        <span class="pill" data-i18n="support">SUPPORT</span>
       </a>
     </section>
   </main>
 
   <footer>
-    <span>© 2025 ALL RIGHTS RESERVED • CONNECT WITH US</span>
+    <span data-i18n="footer">© 2025 ALL RIGHTS RESERVED • CONNECT WITH US</span>
     <span class="socials" aria-hidden="true">◉ ♥ ◎</span>
   </footer>
+
+<script>
+  const translations = {
+    id: {
+      directory: "DIREKTORI RESMI",
+      platforms: "PLATFORM MEDIA SOSIAL KAMI",
+      youtube: "YOUTUBE", subscribe: "BERLANGGANAN",
+      facebook: "FACEBOOK", follow: "◎ IKUTI", followButton: "IKUTI",
+      instagram: "INSTAGRAM", gallery: "LIHAT GALERI",
+      donate: "DONASI ✦", supportCreators: "DUKUNG PARA KREATOR",
+      support: "DUKUNG", footer: "© 2025 HAK CIPTA DILINDUNGI • TERHUBUNG DENGAN KAMI"
+    },
+    en: {
+      directory: "OFFICIAL DIRECTORY",
+      platforms: "OUR SOCIAL PLATFORMS",
+      youtube: "YOUTUBE", subscribe: "SUBSCRIBE",
+      facebook: "FACEBOOK", follow: "◎ FOLLOW", followButton: "FOLLOW",
+      instagram: "INSTAGRAM", gallery: "VIEW GALLERY",
+      donate: "DONATE ✦", supportCreators: "SUPPORT CREATORS",
+      support: "SUPPORT", footer: "© 2025 ALL RIGHTS RESERVED • CONNECT WITH US"
+    },
+    ja: {
+      directory: "公式ディレクトリ",
+      platforms: "公式ソーシャルメディア",
+      youtube: "ユーチューブ", subscribe: "チャンネル登録",
+      facebook: "フェイスブック", follow: "◎ フォロー", followButton: "フォロー",
+      instagram: "インスタグラム", gallery: "ギャラリーを見る",
+      donate: "寄付 ✦", supportCreators: "クリエイターを応援",
+      support: "応援する", footer: "© 2025 著作権所有 • お問い合わせ"
+    }
+  };
+
+  function setLanguage(language) {
+    const dictionary = translations[language] || translations.id;
+    document.documentElement.lang = language === "ja" ? "ja" : language;
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      if (dictionary[key]) element.textContent = dictionary[key];
+    });
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      const active = button.dataset.lang === language;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    try { localStorage.setItem("channels-language", language); } catch (error) {}
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(button => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+  });
+
+  let savedLanguage = "id";
+  try { savedLanguage = localStorage.getItem("channels-language") || "id"; } catch (error) {}
+  setLanguage(savedLanguage);
+</script>
+
 </body>
 </html>
