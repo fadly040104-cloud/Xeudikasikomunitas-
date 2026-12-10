@@ -24,12 +24,27 @@
     }
     .header-icons { margin-left:auto; display:flex; align-items:center; gap:25px; color:#aaa; }
     .header-icons span { font-size:24px; line-height:1; }
-    .language-switch { display:flex; align-items:center; gap:5px; margin-left:auto; }
-    .language-switch button {
-      border:1px solid #444; background:#191919; color:#aaa; border-radius:16px;
-      padding:6px 9px; font-size:10px; font-weight:700; cursor:pointer;
+    .language-switch { position:relative; margin-left:auto; }
+    .language-toggle {
+      display:flex; align-items:center; gap:8px; border:1px solid #484848;
+      background:#191919; color:#eee; border-radius:22px; padding:8px 12px;
+      font-size:12px; font-weight:700; cursor:pointer;
     }
-    .language-switch button.active { background:#f2f2f2; color:#111; border-color:#f2f2f2; }
+    .language-toggle .globe { font-size:17px; line-height:1; }
+    .language-menu {
+      display:none; position:absolute; right:0; top:calc(100% + 9px); z-index:20;
+      min-width:174px; padding:6px; border:1px solid #444; border-radius:13px;
+      background:#1b1b1b; box-shadow:0 12px 30px #0009;
+    }
+    .language-switch.open .language-menu { display:block; }
+    .language-menu button {
+      width:100%; display:flex; align-items:center; gap:11px; padding:11px 10px;
+      border:0; border-radius:8px; background:transparent; color:#eee;
+      text-align:left; font-size:13px; cursor:pointer;
+    }
+    .language-menu button:hover,.language-menu button.active { background:#303030; }
+    .flag { font-size:19px; width:24px; text-align:center; }
+    .language-menu .check { margin-left:auto; color:#fff; }
     .language-switch button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
     main { padding:38px 3.8% 0; }
     .eyebrow { color:#aaa; font-size:15px; letter-spacing:1.5px; margin:0 0 24px; }
@@ -70,8 +85,8 @@
       header { height:68px; padding:0 20px; }
       .brand { font-size:21px; }
       .header-icons { display:none; }
-      .language-switch { margin-left:auto; gap:4px; }
-      .language-switch button { padding:6px 7px; }
+      .language-switch { margin-left:auto; }
+      .language-toggle { padding:7px 9px; }
       main { padding:28px 16px 0; }
       .eyebrow { font-size:12px; margin-bottom:18px; }
       .channels { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
@@ -210,16 +225,35 @@
       const key = element.dataset.i18n;
       if (dictionary[key]) element.textContent = dictionary[key];
     });
+    const languageNames = { id: "ID", en: "EN", ja: "日本語" };
+    document.getElementById("currentLanguage").textContent = languageNames[language] || "ID";
     document.querySelectorAll("[data-lang]").forEach(button => {
       const active = button.dataset.lang === language;
       button.classList.toggle("active", active);
+      button.querySelector(".check").textContent = active ? "✓" : "";
       button.setAttribute("aria-pressed", String(active));
     });
     try { localStorage.setItem("channels-language", language); } catch (error) {}
   }
 
+  const languageSwitch = document.getElementById("languageSwitch");
+  const languageToggle = document.getElementById("languageToggle");
+  languageToggle.addEventListener("click", () => {
+    const isOpen = languageSwitch.classList.toggle("open");
+    languageToggle.setAttribute("aria-expanded", String(isOpen));
+  });
   document.querySelectorAll("[data-lang]").forEach(button => {
-    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    button.addEventListener("click", () => {
+      setLanguage(button.dataset.lang);
+      languageSwitch.classList.remove("open");
+      languageToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+  document.addEventListener("click", event => {
+    if (!languageSwitch.contains(event.target)) {
+      languageSwitch.classList.remove("open");
+      languageToggle.setAttribute("aria-expanded", "false");
+    }
   });
 
   let savedLanguage = "id";
@@ -228,4 +262,5 @@
 </script>
 
 </body>
-</html>
+              </html>
+  
